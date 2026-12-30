@@ -1,0 +1,863 @@
+/* =====================================================================
+   SWEET CANDY WORLD — DISTINCT LAYOUTS FOR ALL 8 PAGES
+   Desktop (>=1024px) • Tablet (768–1023px) • Mobile (<768px)
+   ===================================================================== */
+
+/* =====================================================================
+   PAGE 1 — ABOUT ME (SCRAPBOOK PORTFOLIO COVER SPREAD)
+   ===================================================================== */
+.hero-spread {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+  margin-bottom: var(--space-6);
+}
+
+.avatar-stamp-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  transform: rotate(-1.5deg);
+  transition: transform var(--duration-base) var(--ease-bounce);
+}
+
+.avatar-stamp-card:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.avatar-art-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  background: linear-gradient(155deg, var(--candy-mint-soft) 0%, var(--candy-butter-soft) 55%, var(--candy-blush) 100%);
+  border: 2px solid var(--paper-border-strong);
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+
+.avatar-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+
+.avatar-stamp-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.theme-swatches {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.theme-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--paper-cream);
+  box-shadow: 0 2px 6px rgba(59, 40, 38, 0.16);
+}
+
+.hero-intro-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.hero-greeting {
+  font-family: var(--font-accent);
+  font-size: 1.35rem;
+  color: var(--candy-strawberry);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-name {
+  font-size: var(--text-hero);
+  font-weight: 800;
+  color: var(--candy-cherry);
+  line-height: 1.12;
+  text-shadow: 3px 3px 0 var(--candy-butter), 5px 5px 0 rgba(212, 237, 238, 0.7);
+}
+
+.hero-tagline {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.info-mini-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--paper-warm);
+  border: 1.5px solid var(--paper-border);
+}
+
+.info-mini-card--full {
+  grid-column: 1 / -1;
+}
+
+.info-mini-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--candy-blush);
+  color: var(--candy-cherry);
+}
+
+.info-mini-icon--mint { background: var(--candy-mint); color: var(--candy-mint-deep); }
+.info-mini-icon--butter { background: var(--candy-butter); color: var(--candy-honey-deep); }
+.info-mini-icon--sage { background: var(--candy-sage-soft); color: var(--candy-leaf); }
+
+.info-mini-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.info-mini-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding-top: 4px;
+}
+
+/* Goal Ribbon + Hobbies + Career Direction Grid */
+.about-lower-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.goal-ribbon-card {
+  grid-column: 1 / -1;
+  background: linear-gradient(110deg, var(--candy-mint-soft) 0%, var(--paper-cream) 48%, var(--candy-butter-soft) 100%);
+  border: 2px solid #b6d8de;
+}
+
+.mood-ref-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.mood-ref-thumb {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--paper-cream);
+  box-shadow: var(--shadow-soft);
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+  padding: 0;
+  background: var(--paper-warm);
+}
+
+.mood-ref-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-base) var(--ease-candy);
+}
+
+.mood-ref-thumb:hover img {
+  transform: scale(1.06);
+}
+
+/* 6 Journey Preview Stamps on Page 1 */
+.journey-stamps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.journey-stamp {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--paper-cream);
+  border: 2px dashed var(--paper-border-strong);
+  box-shadow: var(--shadow-soft);
+  transition: all var(--duration-fast) var(--ease-bounce);
+}
+
+.journey-stamp:hover {
+  transform: translateY(-4px) rotate(-0.5deg);
+  border-style: solid;
+  border-color: var(--candy-strawberry);
+  background: var(--candy-blush);
+  box-shadow: var(--shadow-hover);
+}
+
+.journey-stamp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.journey-stamp-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--candy-cherry);
+  background: var(--candy-butter);
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.journey-stamp-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.journey-stamp-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* =====================================================================
+   PAGE 2 — BÀI 01: FILE EXPLORER BLUEPRINT & 12-STEP TIMELINE
+   ===================================================================== */
+.b01-top-grid {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.folder-tree {
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  background: var(--paper-warm);
+  border: 1.5px solid var(--paper-border-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.tree-row:hover {
+  background: var(--candy-butter-soft);
+}
+
+.tree-indent-1 { padding-left: 22px; }
+.tree-indent-2 { padding-left: 44px; }
+
+.tree-note {
+  margin-left: auto;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.steps-gallery-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.step-card {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.step-badge-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--candy-cherry);
+  color: var(--text-inverse);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.84rem;
+  margin-bottom: 8px;
+}
+
+.step-imgs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+/* =====================================================================
+   PAGE 3 — BÀI 02: ACADEMIC RESEARCH DOSSIER (14 REFERENCES)
+   ===================================================================== */
+.b02-pillars {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: var(--space-6);
+}
+
+.pillar-card {
+  background: var(--paper-cream);
+  border: 1.5px solid var(--paper-border-strong);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+  align-items: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.pillar-card-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--candy-mint-deep);
+}
+
+.pillar-card-desc {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.search-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: var(--space-4);
+}
+
+.search-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 420px;
+}
+
+.search-input-wrap svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 14px 10px 42px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--paper-border-strong);
+  background: var(--paper-cream);
+  font-size: 0.92rem;
+  transition: border-color var(--duration-fast);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--candy-strawberry);
+}
+
+.ref-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.ref-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--paper-cream);
+  border: 2px solid var(--paper-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--duration-fast) var(--ease-candy), border-color var(--duration-fast);
+}
+
+.ref-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--candy-sky-bow);
+}
+
+.ref-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ref-citation {
+  font-size: 0.91rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.ref-details-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--paper-border-strong);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* =====================================================================
+   PAGE 4 — BÀI 03: PROMPT ENGINEERING LAB
+   ===================================================================== */
+.prompt-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.prompt-level-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--paper-cream);
+  border: 2px solid var(--paper-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-soft);
+}
+
+.prompt-level-card--basic { border-top: 6px solid #c5b4a7; }
+.prompt-level-card--improved { border-top: 6px solid var(--candy-honey); }
+.prompt-level-card--advanced {
+  border-top: 6px solid var(--candy-strawberry);
+  background: linear-gradient(180deg, #fff6f6 0%, var(--paper-cream) 45%);
+  box-shadow: var(--shadow-card);
+}
+
+.prompt-quote-box {
+  background: var(--paper-warm);
+  border-left: 4px solid var(--candy-coral);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  font-style: italic;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.prompt-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.rule-candy-card {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--paper-cream);
+  border: 2px solid var(--paper-border);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rule-num-pill {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--candy-butter);
+  border: 1.5px solid var(--candy-honey);
+  color: var(--candy-honey-deep);
+  font-family: var(--font-display);
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+/* =====================================================================
+   PAGE 5 — BÀI 04: COLLABORATION ECOSYSTEM BENTO HUB
+   ===================================================================== */
+.tools-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.tool-bento-card {
+  background: var(--paper-cream);
+  border: 2px solid var(--paper-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tool-bento-card--trello { border-top: 6px solid #5e95c8; }
+.tool-bento-card--docs { border-top: 6px solid #52783e; }
+.tool-bento-card--drive { border-top: 6px solid #e1a84b; }
+.tool-bento-card--zalo { border-top: 6px solid #d7595d; }
+
+.evidence-masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.challenges-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* =====================================================================
+   PAGE 6 — BÀI 05: GENERATIVE AI CREATIVE STUDIO
+   ===================================================================== */
+.studio-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+  margin-bottom: var(--space-6);
+}
+
+.infographic-spotlight {
+  position: relative;
+  background: var(--paper-cream);
+  border: 2px solid var(--paper-border-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-stamp);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.infographic-preview-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-height: 620px;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1.5px solid var(--paper-border);
+  background: #ffffff;
+  padding: 0;
+}
+
+.infographic-preview-btn img {
+  width: 100%;
+  max-height: 620px;
+  object-fit: contain;
+}
+
+.contribution-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.donut-wrap {
+  width: 152px;
+  height: 152px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 190px;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.88rem;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.filmstrip-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: var(--space-6);
+}
+
+/* =====================================================================
+   PAGE 7 — BÀI 06: RESPONSIBLE AI ETHICS CHARTER
+   ===================================================================== */
+.ethics-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: var(--space-6);
+  align-items: start;
+  margin-bottom: var(--space-6);
+}
+
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.principle-stamp {
+  background: var(--paper-cream);
+  border: 2px solid var(--paper-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform var(--duration-fast) var(--ease-bounce), border-color var(--duration-fast);
+}
+
+.principle-stamp:hover {
+  transform: translateY(-3px);
+  border-color: var(--candy-strawberry);
+}
+
+.principle-num {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  background: var(--candy-blush);
+  color: var(--candy-cherry);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9rem;
+  border: 1.5px solid var(--candy-coral);
+}
+
+.responsible-prompt-card {
+  background: var(--paper-cream);
+  border: 2px solid var(--paper-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: var(--shadow-soft);
+}
+
+.responsible-prompts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* =====================================================================
+   PAGE 8 — FINAL SUMMARY (GRAND SCRAPBOOK FINALE)
+   ===================================================================== */
+.summary-hero-card {
+  text-align: center;
+  padding: var(--space-8) var(--space-6);
+  background: linear-gradient(135deg, #fff4f4 0%, var(--paper-cream) 46%, #edf7f7 100%);
+  border: 2.5px solid var(--candy-coral);
+  margin-bottom: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.summary-competencies-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.competency-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--paper-cream);
+  border: 2px solid var(--paper-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--duration-fast) var(--ease-bounce), border-color var(--duration-fast);
+}
+
+.competency-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--candy-strawberry);
+  box-shadow: var(--shadow-hover);
+}
+
+.summary-split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.thank-you-banner {
+  text-align: center;
+  padding: var(--space-8) var(--space-6);
+  background: linear-gradient(120deg, var(--candy-butter-soft) 0%, var(--paper-cream) 50%, var(--candy-blush) 100%);
+  border: 2px dashed var(--candy-strawberry);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* =====================================================================
+   RESPONSIVE BREAKPOINTS
+   ===================================================================== */
+@media (max-width: 1023px) {
+  .hero-spread,
+  .b01-top-grid,
+  .studio-hero-grid,
+  .ethics-hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .avatar-stamp-card {
+    max-width: 340px;
+    margin: 0 auto;
+    transform: none;
+  }
+  .about-lower-grid,
+  .journey-stamps-grid,
+  .prompt-compare-grid,
+  .evidence-masonry-grid,
+  .challenges-grid,
+  .summary-competencies-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tools-bento-grid,
+  .prompt-rules-grid,
+  .principles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .b02-pillars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .filmstrip-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .step-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .info-grid,
+  .about-lower-grid,
+  .journey-stamps-grid,
+  .b02-pillars,
+  .ref-cards-grid,
+  .prompt-compare-grid,
+  .prompt-rules-grid,
+  .tools-bento-grid,
+  .evidence-masonry-grid,
+  .challenges-grid,
+  .filmstrip-grid,
+  .principles-grid,
+  .responsible-prompts-grid,
+  .summary-competencies-grid,
+  .summary-split-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-cta-row .btn {
+    width: 100%;
+  }
+  .contribution-card {
+    justify-content: center;
+  }
+  .tree-note {
+    display: none;
+  }
+  .mood-ref-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,109 @@
+/* =====================================================================
+   SWEET CANDY WORLD — DESIGN TOKENS
+   Palette extracted directly from reference images:
+   - ref-sweet-sour.jpg (sky-blue gingham, strawberry red, golden star, sage green)
+   - ref-tomato-gingham.jpg (mint-aqua & butter-yellow plaid, coral stars, blue bows)
+   ===================================================================== */
+
+:root {
+  /* Primary Strawberry / Cherry Accents */
+  --candy-strawberry: #d7595d;
+  --candy-cherry: #b83731;
+  --candy-coral: #ec8888;
+  --candy-rose-soft: #f5b6b6;
+  --candy-blush: #fbe6e6;
+
+  /* Pastel Gingham Canvas Hues */
+  --candy-mint: #d4edee;
+  --candy-mint-soft: #e6f4f4;
+  --candy-mint-deep: #3c7295;
+  --candy-sky: #d2e7f5;
+  --candy-sky-bow: #5e95c8;
+  --candy-butter: #fdebc5;
+  --candy-butter-soft: #fef5e0;
+  --candy-honey: #e1a84b;
+  --candy-honey-deep: #a5701d;
+
+  /* Botanical Sage & Leaf Accents */
+  --candy-sage: #8ea862;
+  --candy-sage-soft: #e8efd8;
+  --candy-leaf: #52783e;
+
+  /* Scrapbook Paper Surfaces */
+  --canvas-base: #fefefa;
+  --paper-cream: #fffdf7;
+  --paper-warm: #f9f3e3;
+  --paper-stamp: #f7f1dc;
+  --paper-border: #e8d9c0;
+  --paper-border-strong: #d8c09c;
+
+  /* High-Contrast Warm Cocoa Typography */
+  --text-primary: #3b2826;
+  --text-secondary: #68504b;
+  --text-muted: #886f67;
+  --text-inverse: #fffdf7;
+
+  /* Font Families (Vietnamese diacritic complete) */
+  --font-display: 'Baloo 2', 'Quicksand', system-ui, -apple-system, sans-serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-accent: 'Pacifico', 'Baloo 2', cursive;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.96875rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: clamp(1.5rem, 2.5vw, 2rem);
+  --text-3xl: clamp(1.95rem, 3.6vw, 2.85rem);
+  --text-hero: clamp(2.15rem, 4.5vw, 3.55rem);
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Border Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Candy Scrapbook Shadows */
+  --shadow-soft: 0 8px 24px rgba(139, 77, 68, 0.08), 0 2px 6px rgba(139, 77, 68, 0.05);
+  --shadow-card: 0 12px 30px rgba(145, 70, 62, 0.11), 0 3px 10px rgba(94, 149, 200, 0.06);
+  --shadow-hover: 0 18px 38px rgba(184, 55, 49, 0.16), 0 6px 14px rgba(94, 149, 200, 0.10);
+  --shadow-pill: 0 6px 18px rgba(184, 55, 49, 0.22);
+  --shadow-dock: 0 14px 36px rgba(59, 40, 38, 0.14), 0 0 0 1px rgba(232, 217, 192, 0.9);
+  --shadow-stamp: 0 10px 26px rgba(128, 72, 62, 0.15);
+
+  /* Layout Dimensions */
+  --header-height: 64px;
+  --dock-height: 76px;
+  --container-max: 1120px;
+
+  /* Z-Index Layers */
+  --z-bg: 0;
+  --z-decor: 1;
+  --z-content: 10;
+  --z-header: 40;
+  --z-dock: 50;
+  --z-drawer: 80;
+  --z-modal: 100;
+  --z-toast: 120;
+
+  /* Motion Curves */
+  --ease-candy: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 180ms;
+  --duration-base: 300ms;
+  --duration-page: 420ms;
+}

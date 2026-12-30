@@ -1,0 +1,220 @@
+/* =====================================================================
+   SWEET CANDY WORLD — BASE & ACCESSIBILITY RESET
+   ===================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.62;
+  color: var(--text-primary);
+  background-color: var(--canvas-base);
+  overflow-x: clip;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+a {
+  color: var(--candy-mint-deep);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3, h4, h5 {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 1.24;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+p {
+  margin: 0;
+}
+
+ul, ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 3px solid var(--candy-sky-bow);
+  outline-offset: 2px;
+}
+
+/* Skip to main content */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  background: var(--candy-cherry);
+  color: var(--text-inverse);
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  transition: top var(--duration-fast) var(--ease-candy);
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Custom Candy Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--candy-mint-soft);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--candy-coral);
+  border-radius: 99px;
+  border: 2px solid var(--candy-mint-soft);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--candy-strawberry);
+}
+
+/* App Shell */
+.app-shell {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-viewport {
+  position: relative;
+  z-index: var(--z-content);
+  flex: 1;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: calc(var(--header-height) + var(--space-5)) var(--space-5) calc(var(--dock-height) + var(--space-8));
+}
+
+/* Page Transition Animations */
+.page-scene {
+  animation: pageEnterForward var(--duration-page) var(--ease-candy) both;
+  will-change: opacity, transform;
+}
+
+.page-scene[data-dir="backward"] {
+  animation-name: pageEnterBackward;
+}
+
+.page-scene[data-dir="jump"] {
+  animation-name: pageEnterScale;
+}
+
+@keyframes pageEnterForward {
+  from {
+    opacity: 0;
+    transform: translateX(22px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes pageEnterBackward {
+  from {
+    opacity: 0;
+    transform: translateX(-22px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes pageEnterScale {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Respect Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .decor-float {
+    animation: none !important;
+  }
+}
+
+@media (min-width: 1120px) and (max-width: 1320px) {
+  .page-viewport {
+    padding-inline: clamp(78px, 7.5vw, 108px);
+  }
+}
+
+@media (max-width: 767px) {
+  .page-viewport {
+    padding: calc(var(--header-height) + var(--space-3)) var(--space-3) calc(var(--dock-height) + var(--space-6));
+  }
+}

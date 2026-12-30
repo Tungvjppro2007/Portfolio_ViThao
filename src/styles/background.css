@@ -1,0 +1,252 @@
+/* =====================================================================
+   SWEET CANDY WORLD — GINGHAM PLAID CANVAS & FLOATING DECORATIONS
+   Faithfully reproduces BOTH uploaded theme references:
+   - Mint-aqua (#D4EDEE) + Butter-yellow (#FDEBC5) + Sky-blue (#D2E7F5) gingham
+   - Floating gingham stars, sky-blue doodle bows, strawberries, cherries
+   ===================================================================== */
+
+.candy-canvas-bg {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-bg);
+  pointer-events: none;
+  background-color: var(--canvas-base);
+  background-image:
+    /* Soft warm vignette so content pops */
+    radial-gradient(circle at 12% 14%, rgba(255, 253, 247, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(251, 230, 230, 0.36) 0%, transparent 42%),
+    /* Horizontal mint & butter gingham stripes */
+    repeating-linear-gradient(
+      0deg,
+      rgba(212, 237, 238, 0.52) 0px,
+      rgba(212, 237, 238, 0.52) 34px,
+      rgba(254, 254, 250, 0) 34px,
+      rgba(254, 254, 250, 0) 68px,
+      rgba(253, 235, 197, 0.54) 68px,
+      rgba(253, 235, 197, 0.54) 102px,
+      rgba(254, 254, 250, 0) 102px,
+      rgba(254, 254, 250, 0) 136px
+    ),
+    /* Vertical sky-blue & butter gingham stripes */
+    repeating-linear-gradient(
+      90deg,
+      rgba(210, 231, 245, 0.48) 0px,
+      rgba(210, 231, 245, 0.48) 34px,
+      rgba(254, 254, 250, 0) 34px,
+      rgba(254, 254, 250, 0) 68px,
+      rgba(253, 235, 197, 0.48) 68px,
+      rgba(253, 235, 197, 0.48) 102px,
+      rgba(254, 254, 250, 0) 102px,
+      rgba(254, 254, 250, 0) 136px
+    );
+}
+
+/* Subtle dot-paper texture overlay for scrapbook warmth */
+.candy-canvas-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(184, 55, 49, 0.045) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Subtle page-specific gingham mood tint */
+body[data-page="1"] .candy-canvas-bg { filter: saturate(1.03); }
+body[data-page="2"] .candy-canvas-bg { filter: hue-rotate(-4deg) saturate(0.95); }
+body[data-page="3"] .candy-canvas-bg { filter: hue-rotate(4deg) saturate(0.94); }
+body[data-page="4"] .candy-canvas-bg { filter: hue-rotate(-6deg) saturate(1.02); }
+body[data-page="5"] .candy-canvas-bg { filter: saturate(0.98); }
+body[data-page="6"] .candy-canvas-bg { filter: hue-rotate(-2deg) saturate(1.05); }
+body[data-page="7"] .candy-canvas-bg { filter: hue-rotate(6deg) saturate(0.92); }
+body[data-page="8"] .candy-canvas-bg { filter: saturate(1.08); }
+
+/* Floating Scrapbook Decorations Layer */
+.decor-layer {
+  --gutter-x-outer: clamp(10px, calc((100vw - var(--container-max)) / 4 - 46px), 96px);
+  --gutter-x-inner: clamp(18px, calc((100vw - var(--container-max)) / 2 - 96px), 170px);
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-decor);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.decor-item {
+  position: absolute;
+  opacity: 0.92;
+  filter: drop-shadow(0 8px 14px rgba(139, 77, 68, 0.16));
+  will-change: transform;
+}
+
+.decor-item svg {
+  display: block;
+}
+
+/* Staggered organic positions inside open left & right gingham gutters */
+.decor-pos-l1 { top: 90px; left: var(--gutter-x-outer); }
+.decor-pos-l2 { top: 34%; left: var(--gutter-x-inner); }
+.decor-pos-l3 { top: 58%; left: var(--gutter-x-outer); }
+.decor-pos-l4 { bottom: 104px; left: var(--gutter-x-inner); }
+
+.decor-pos-r1 { top: 108px; right: var(--gutter-x-inner); }
+.decor-pos-r2 { top: 38%; right: var(--gutter-x-outer); }
+.decor-pos-r3 { top: 62%; right: var(--gutter-x-inner); }
+.decor-pos-r4 { bottom: 108px; right: var(--gutter-x-outer); }
+
+@media (max-width: 1119px) {
+  .decor-item--desktop-only {
+    display: none;
+  }
+  .decor-pos-l1 {
+    top: 72px;
+    left: 10px;
+    transform-origin: top left;
+  }
+  .decor-pos-r4 {
+    bottom: 84px;
+    right: 10px;
+    transform-origin: bottom right;
+  }
+  .decor-item svg {
+    transform: scale(0.75);
+  }
+}
+
+.decor-float-slow {
+  animation: decorDriftA 9s ease-in-out infinite;
+}
+
+.decor-float-mid {
+  animation: decorDriftB 7.5s ease-in-out infinite;
+}
+
+.decor-float-twinkle {
+  animation: decorTwinkle 4.8s ease-in-out infinite;
+}
+
+@keyframes decorDriftA {
+  0%, 100% { transform: translateY(0px) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-10px) rotate(calc(var(--r, 0deg) + 5deg)); }
+}
+
+@keyframes decorDriftB {
+  0%, 100% { transform: translateY(0px) rotate(var(--r, 0deg)) scale(1); }
+  50% { transform: translateY(8px) rotate(calc(var(--r, 0deg) - 4deg)) scale(1.04); }
+}
+
+@keyframes decorTwinkle {
+  0%, 100% { opacity: 0.55; transform: scale(0.92) rotate(var(--r, 0deg)); }
+  50% { opacity: 0.95; transform: scale(1.12) rotate(calc(var(--r, 0deg) + 12deg)); }
+}
+
+/* Red-white gingham utility pattern for badges, ribbons, washi tape */
+.bg-gingham-red {
+  background-color: #fffdf7;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(215, 89, 93, 0.36) 0px,
+      rgba(215, 89, 93, 0.36) 8px,
+      transparent 8px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(184, 55, 49, 0.34) 0px,
+      rgba(184, 55, 49, 0.34) 8px,
+      transparent 8px,
+      transparent 16px
+    );
+}
+
+.bg-gingham-sky {
+  background-color: #fefefa;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(94, 149, 200, 0.16) 0px,
+      rgba(94, 149, 200, 0.16) 10px,
+      transparent 10px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(94, 149, 200, 0.16) 0px,
+      rgba(94, 149, 200, 0.16) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+}
+
+/* Keep mobile super clean & fast */
+@media (max-width: 767px) {
+  .decor-item--desktop-only {
+    display: none;
+  }
+  .decor-item {
+    opacity: 0.45;
+  }
+}
+
+/* Interactive Candy-Drop Click / Touch Burst Layer */
+.candy-burst-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.candy-tap-ripple {
+  position: fixed;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(215, 89, 93, 0.55);
+  background: radial-gradient(circle, rgba(253, 235, 197, 0.55) 0%, rgba(251, 230, 230, 0) 72%);
+  transform: translate(-50%, -50%) scale(0.4);
+  animation: candyRipple 560ms var(--ease-candy) forwards;
+  will-change: transform, opacity;
+}
+
+.candy-particle {
+  position: fixed;
+  display: inline-grid;
+  place-items: center;
+  transform: translate(-50%, -50%) scale(0.3);
+  filter: drop-shadow(0 4px 8px rgba(139, 77, 68, 0.18));
+  animation: candyPopFall var(--dur, 950ms) cubic-bezier(0.22, 0.72, 0.32, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes candyRipple {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+
+@keyframes candyPopFall {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(0px, 0px) scale(0.3) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(calc(var(--dx, 30px) * 0.55), var(--peak-y, -40px)) scale(var(--sc, 1)) rotate(calc(var(--rot, 160deg) * 0.35));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--dx, 30px), var(--fall-y, 120px)) scale(calc(var(--sc, 1) * 0.78)) rotate(var(--rot, 160deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candy-burst-layer {
+    display: none;
+  }
+}
